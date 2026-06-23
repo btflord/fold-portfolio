@@ -1,0 +1,114 @@
+.drift {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: #0e1118;
+}
+.drift-visual {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(120% 100% at 80% 0%, #1a2030, #0b0d14 70%);
+  overflow: hidden;
+}
+.drift-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.drift-moon {
+  position: absolute;
+  top: 26px;
+  right: 40px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f4f1e6, #cfcab4);
+  box-shadow: 0 0 40px rgba(244, 241, 230, 0.35);
+}
+.drift-status {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  color: rgba(244, 243, 240, 0.6);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+}
+.drift-board {
+  padding: clamp(16px, 3vw, 26px) clamp(18px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.drift-row {
+  display: grid;
+  grid-template-columns: 44px 64px 1fr;
+  align-items: center;
+  gap: 16px;
+  opacity: 0.5;
+  transition: opacity 0.3s var(--ease);
+}
+.drift-row.on {
+  opacity: 1;
+}
+.drift-toggle {
+  width: 44px;
+  height: 26px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  position: relative;
+  transition: background 0.3s var(--ease);
+}
+.drift-row.on .drift-toggle {
+  background: var(--c);
+}
+.drift-toggle span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.3s var(--ease);
+}
+.drift-row.on .drift-toggle span {
+  transform: translateX(18px);
+}
+.drift-label {
+  font-size: 0.92rem;
+  color: #e9e8e4;
+  font-weight: 500;
+}
+.drift-row input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    var(--c) var(--v),
+    rgba(255, 255, 255, 0.12) var(--v)
+  );
+  outline: none;
+}
+.drift-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+.drift-row input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}

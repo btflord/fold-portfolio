@@ -1,0 +1,350 @@
+/* ============================================================
+   Fold — design tokens & base
+   Subtle, near-monochrome system. Accents enter only per project.
+   ============================================================ */
+
+:root {
+  /* Neutrals — warm off-white paper to near-black ink */
+  --paper: #f4f3f0;
+  --paper-2: #eceae5;
+  --mist: #dedcd6;
+  --line: rgba(14, 15, 17, 0.1);
+  --line-strong: rgba(14, 15, 17, 0.2);
+  --fog: #9a9b9d;
+  --fog-2: #6f7072;
+  --ink: #0e0f11;
+  --ink-soft: #2a2b2e;
+
+  /* Per-project accents — used sparingly, one per case study */
+  --a-tempo: #6c5cff; /* electric indigo (music) */
+  --a-lumen: #c9a24b; /* warm gold (engraved hands) */
+  --a-pulse: #ff4d0d; /* impact orange */
+  --a-stack-1: #2f6bff; /* widget blue */
+  --a-stack-2: #ff3b4e; /* widget red */
+  --a-wander: #18926a; /* travel green */
+  --a-drift: #5b7fb0; /* calm night blue */
+
+  /* Type */
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --serif: "Instrument Serif", Georgia, serif;
+
+  /* Spacing & rhythm */
+  --gutter: clamp(20px, 5vw, 80px);
+  --maxw: 1320px;
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.6s;
+
+  --bg: var(--paper);
+  --fg: var(--ink);
+}
+
+/* ---- dark theme ---- */
+:root[data-theme="dark"] {
+  --paper: #0c0d0f;
+  --paper-2: #15161a;
+  --mist: #202227;
+  --line: rgba(244, 243, 240, 0.1);
+  --line-strong: rgba(244, 243, 240, 0.22);
+  --fog: #76777b;
+  --fog-2: #a3a4a8;
+  --ink: #f4f3f0;
+  --ink-soft: #cfceca;
+}
+:root[data-theme="dark"] .nav--solid {
+  background: rgba(12, 13, 15, 0.7);
+}
+:root[data-theme="dark"] .footer {
+  background: #000;
+  color: var(--ink);
+  /* clearance so the floating dock never covers the last footer line */
+  padding-bottom: 150px;
+}
+:root[data-theme="dark"] .footer-cols a {
+  color: var(--ink);
+}
+:root[data-theme="dark"] .hr-band {
+  stroke: rgba(244, 243, 240, 0.07);
+}
+:root[data-theme="dark"] .hr-thin,
+:root[data-theme="dark"] .hr-tick {
+  stroke: rgba(244, 243, 240, 0.13);
+}
+/* --- dark mode: product stages go dark so mockups read as shots on a studio
+   backdrop instead of bright rectangles on a dark page --- */
+:root[data-theme="dark"] .impact {
+  background: radial-gradient(120% 120% at 50% 0%, #16171c, #0d0e12);
+}
+:root[data-theme="dark"] .widget,
+:root[data-theme="dark"] .wander {
+  background: #121319;
+}
+:root[data-theme="dark"] .filament {
+  background: #14151a;
+}
+:root[data-theme="dark"] .rive-lab {
+  background: #121319;
+}
+:root[data-theme="dark"] .rl-stage {
+  background: radial-gradient(80% 80% at 50% 30%, #1b1d24, #0d0e12);
+}
+/* wander light controls → dark */
+:root[data-theme="dark"] .wm-day {
+  background: #1b1d24;
+  border-color: var(--line);
+  color: var(--fog-2);
+}
+:root[data-theme="dark"] .wm-card {
+  background: rgba(18, 19, 25, 0.92);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .wm-card h4 {
+  color: var(--ink);
+}
+/* impact: keep the product card light but seat it on a soft dark frame */
+:root[data-theme="dark"] .ic-card {
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.8);
+}
+/* the standalone pages */
+:root[data-theme="dark"] .pp-stage {
+  background: #101116;
+}
+
+/* ---- reset ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  transition: background 0.6s var(--ease), color 0.6s var(--ease);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  font-feature-settings: "ss01", "cv05", "cv11";
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---- typography primitives ---- */
+.mono {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fog-2);
+  font-weight: 400;
+}
+
+.serif {
+  font-family: var(--serif);
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.display {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.h-xl {
+  font-size: clamp(2.6rem, 8vw, 7rem);
+}
+.h-lg {
+  font-size: clamp(2rem, 5.5vw, 4.2rem);
+}
+.h-md {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+/* ---- layout ---- */
+.wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(80px, 12vh, 180px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--fog);
+}
+
+/* ---- reveal-on-scroll ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+  transition-delay: var(--rd, 0ms);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- shared chrome ---- */
+.tag {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fog-2);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 13px 22px;
+  border-radius: 100px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  transition:
+    transform 0.4s var(--ease),
+    background 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.btn--ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn .arr {
+  transition: transform 0.4s var(--ease);
+}
+.btn:hover .arr {
+  transform: translateX(4px);
+}
+
+/* shared case-study primitives */
+.outcome {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.outcome-k {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.outcome-v {
+  font-size: 10.5px;
+  color: var(--fog-2);
+}
+.project-coltitle {
+  position: relative;
+  padding-left: 14px;
+}
+.project-coltitle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ac, var(--ink));
+}
+
+/* scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 200;
+}
+
+/* hide native cursor when custom one is active (pointer devices only) */
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor * {
+    cursor: none !important;
+  }
+}

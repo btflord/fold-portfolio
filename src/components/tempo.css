@@ -1,0 +1,209 @@
+.tempo {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.tempo-pin {
+  height: 360vh;
+}
+.tempo-screen {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 70% 10%, #1b1b22, #0a0a0d 60%);
+  color: #f4f3f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.tempo-ghost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(8rem, 28vw, 26rem);
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  opacity: 0.035;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: tempo-fade 0.6s var(--ease);
+}
+@keyframes tempo-fade {
+  from { opacity: 0; }
+  to { opacity: 0.035; }
+}
+.tempo-head {
+  position: relative;
+  z-index: 2;
+  margin-bottom: clamp(24px, 4vh, 48px);
+}
+.tempo-head .mono {
+  color: var(--ac);
+}
+.tempo-name {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 0.95;
+  margin-top: 10px;
+}
+.tempo-tag {
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  color: #cfcfce;
+  margin-top: 8px;
+  max-width: 22ch;
+}
+.tempo-player {
+  position: relative;
+  z-index: 2;
+  width: min(var(--maxw), 100%);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+}
+.tempo-art {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #6c5cff, #ff5d8f 55%, #ffc46b);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+.tempo-art-glow {
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.55), transparent 60%);
+  transition: opacity 0.1s linear;
+}
+.tempo-art-tag {
+  position: relative;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+}
+.tempo-art-title {
+  position: relative;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.tempo-now {
+  min-width: 0;
+}
+.tempo-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.tempo-sec {
+  color: var(--ac);
+  border: 1px solid color-mix(in srgb, var(--ac) 50%, transparent);
+  border-radius: 100px;
+  padding: 4px 12px;
+}
+.tempo-lyric {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2.4vw, 1.9rem);
+  color: #e9e8e4;
+  animation: tempo-fade-up 0.5s var(--ease);
+}
+@keyframes tempo-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.tempo-wave {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 120px;
+}
+.tempo-bar {
+  flex: 1;
+  min-width: 2px;
+  border-radius: 4px;
+  background: #5a5a62;
+  align-self: center;
+  transition: opacity 0.1s linear;
+}
+.tempo-bar.played {
+  background: linear-gradient(180deg, var(--ac), #ff5d8f);
+}
+.tempo-playhead {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+}
+.tempo-time {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  color: #b9b9bc;
+}
+.tempo-scrub {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.tempo-scrub-fill {
+  height: 100%;
+  background: var(--ac);
+}
+.tempo-cue {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.3em;
+  z-index: 2;
+}
+.tempo-recap {
+  padding-block: clamp(50px, 8vh, 90px);
+}
+.tempo-recap-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 760px;
+}
+.tempo-recap-cols p {
+  font-size: 0.95rem;
+  color: var(--fog-2);
+  line-height: 1.6;
+  margin-top: 10px;
+}
+.tempo-recap-out {
+  display: flex;
+  gap: clamp(24px, 5vw, 56px);
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 760px) {
+  .tempo-player {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .tempo-art {
+    width: 150px;
+  }
+  .tempo-recap-cols {
+    grid-template-columns: 1fr;
+  }
+}

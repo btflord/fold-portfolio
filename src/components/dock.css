@@ -1,0 +1,77 @@
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 150;
+  width: min(440px, 86vw);
+  transform: translate(-50%, 36px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+}
+.dock--show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.dock-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.dock-selector {
+  transition: transform 0.55s var(--ease);
+}
+.dock-glow {
+  animation: dock-pulse 2.6s var(--ease-in-out) infinite;
+}
+.dock-ring {
+  animation: dock-ring 2.6s var(--ease-in-out) infinite;
+}
+@keyframes dock-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+@keyframes dock-ring {
+  0%, 100% { stroke-opacity: 0.65; }
+  50% { stroke-opacity: 1; }
+}
+.dock-hit {
+  cursor: pointer;
+}
+.dock-rive {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dock-theme {
+  position: absolute;
+  top: 50%;
+  right: -54px;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease);
+}
+.dock-theme:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+@media (max-width: 600px) {
+  .dock-theme {
+    right: 50%;
+    top: -50px;
+    transform: translateX(50%);
+  }
+  .dock-theme:hover {
+    transform: translateX(50%) scale(1.08);
+  }
+}

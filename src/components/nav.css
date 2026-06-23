@@ -1,0 +1,112 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: background 0.5s var(--ease), border-color 0.5s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+.nav--solid {
+  background: rgba(244, 243, 240, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.nav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.nav-logo sup {
+  font-size: 9px;
+  color: var(--fog);
+  margin-left: -4px;
+}
+.nav-links {
+  display: flex;
+  gap: 30px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.nav-links button {
+  position: relative;
+  color: var(--ink-soft);
+  transition: color 0.3s var(--ease);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+.nav-links button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 1px;
+  background: var(--ink);
+  transition: width 0.3s var(--ease);
+}
+.nav-links button:hover {
+  color: var(--ink);
+}
+.nav-links button:hover::after {
+  width: 100%;
+}
+.nav-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+}
+.nav-theme {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease);
+}
+.nav-theme:hover {
+  transform: scale(1.08);
+  background: var(--paper-2);
+}
+.nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f8f5b;
+  box-shadow: 0 0 0 0 rgba(47, 143, 91, 0.5);
+  animation: nav-ping 2.4s ease-out infinite;
+}
+@keyframes nav-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(47, 143, 91, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(47, 143, 91, 0);
+  }
+}
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+  }
+}

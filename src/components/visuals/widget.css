@@ -1,0 +1,131 @@
+.widget {
+  width: 100%;
+  background: #ececec;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  padding: clamp(24px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+.wg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 4vw, 40px);
+  width: 100%;
+  max-width: 520px;
+}
+.wg-card {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 26px;
+  background: #1b1b1d;
+  overflow: hidden;
+  text-align: left;
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.6);
+}
+.wg-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.7);
+}
+.wg-card.fanned {
+  transform: translateY(-4px) scale(1.01);
+}
+.wg-top {
+  position: relative;
+  height: 56%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.wg-sheet {
+  position: absolute;
+  top: 26%;
+  width: 46%;
+  height: 60%;
+  background: #fbfbf9;
+  border-radius: 7px 7px 0 0;
+  padding: 12px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.55s var(--ease);
+  transform-origin: bottom center;
+}
+.wg-sheet i {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: #d9d8d3;
+}
+.wg-sheet i:nth-child(2) {
+  width: 80%;
+}
+.wg-sheet i:nth-child(3) {
+  width: 55%;
+}
+.wg-bottom {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  background: #1b1b1d;
+  border-radius: 22px 22px 0 0;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #f4f3f0;
+}
+.wg-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.wg-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.wg-sub {
+  font-size: 12px;
+  color: #8b8b8f;
+  margin-top: 2px;
+}
+.wg-more {
+  color: #6f6f73;
+  letter-spacing: 1px;
+}
+.wg-count {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #b9b9bc;
+}
+.wg-moods {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wg-moods .mono {
+  margin-right: 4px;
+}
+.wg-chip {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s var(--ease);
+  position: relative;
+}
+.wg-chip:hover {
+  transform: scale(1.12);
+}
+.wg-chip.on {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
